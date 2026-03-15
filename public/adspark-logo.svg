@@ -1,0 +1,28 @@
+<svg width="360" height="112" viewBox="0 0 360 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>AdSpark</title>
+  <defs>
+    <linearGradient id="adsparkGradient" x1="24" y1="12" x2="116" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF8C38"/>
+      <stop offset="0.55" stop-color="#FF5E2F"/>
+      <stop offset="1" stop-color="#EF233C"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="112" rx="28" fill="#1A2934"/>
+  <g transform="translate(18 8)">
+    <path d="M30 84L66 2L110 84H83L66.5 45L45.5 84H30Z" fill="url(#adsparkGradient)"/>
+    <path d="M49 60H87L72 80H40L49 60Z" fill="#1A2934"/>
+    <path d="M93 42L123 11L101 51L93 42Z" fill="url(#adsparkGradient)"/>
+    <path d="M20 103L54 86H82L14 116L20 103Z" fill="url(#adsparkGradient)"/>
+  </g>
+  <text
+    x="136"
+    y="74"
+    fill="white"
+    font-family="Inter, Avenir Next, Segoe UI, Arial, sans-serif"
+    font-size="58"
+    font-weight="800"
+    letter-spacing="-2.8"
+  >
+    adspark
+  </text>
+</svg>

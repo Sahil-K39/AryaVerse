@@ -1,0 +1,729 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #edf3f4;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --foreground: #0a1624;
+  --muted: #5e6b7a;
+  --line: rgba(10, 22, 36, 0.09);
+  --brand: #11998e;
+  --brand-soft: rgba(17, 153, 142, 0.12);
+  --brand-deep: #0c4855;
+  --accent: #ff8f61;
+  --accent-soft: rgba(255, 143, 97, 0.12);
+  --sun: #ffcc74;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(17, 153, 142, 0.18), transparent 24%),
+    radial-gradient(circle at 88% 4%, rgba(255, 143, 97, 0.20), transparent 22%),
+    radial-gradient(circle at 72% 86%, rgba(12, 72, 85, 0.10), transparent 28%),
+    linear-gradient(180deg, #f8fbfc 0%, #f1f6f7 42%, #edf4f6 100%);
+  color: var(--foreground);
+  font-family: "Manrope", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::-webkit-scrollbar {
+  width: 12px;
+}
+
+body::-webkit-scrollbar-track {
+  background: rgba(12, 27, 44, 0.04);
+}
+
+body::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background:
+    linear-gradient(180deg, rgba(12, 27, 44, 0.46), rgba(15, 118, 110, 0.46));
+  background-clip: padding-box;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(12, 27, 44, 0.58), rgba(15, 118, 110, 0.58));
+  background-clip: padding-box;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(10, 20, 36, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 20, 36, 0.032) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 92%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.58), transparent 18%),
+    radial-gradient(circle at 78% 16%, rgba(255, 255, 255, 0.32), transparent 16%);
+  opacity: 0.9;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Space Grotesk", "Clash Display", "Avenir Next", sans-serif;
+  letter-spacing: -0.045em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.18);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-[32px] border border-white/80 shadow-[0_24px_80px_rgba(7,18,33,0.10)] backdrop-blur-xl transition duration-300;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 251, 255, 0.78) 100%);
+  }
+
+  .surface-card-dark {
+    @apply rounded-[32px] border border-white/10 text-white shadow-[0_24px_80px_rgba(3,10,24,0.28)] transition duration-300;
+    background:
+      radial-gradient(circle at top right, rgba(255, 200, 87, 0.16), transparent 28%),
+      radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.24), transparent 34%),
+      linear-gradient(135deg, rgba(8, 18, 32, 0.96) 0%, rgba(12, 27, 44, 0.94) 48%, rgba(7, 59, 76, 0.94) 100%);
+  }
+
+  .studio-stage {
+    @apply relative overflow-hidden rounded-[40px] border text-white shadow-[0_28px_90px_rgba(5,14,28,0.26)];
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at 6% 0%, rgba(255, 138, 91, 0.24), transparent 24%),
+      radial-gradient(circle at 88% 8%, rgba(255, 200, 87, 0.18), transparent 22%),
+      radial-gradient(circle at 82% 76%, rgba(15, 118, 110, 0.24), transparent 26%),
+      linear-gradient(145deg, rgba(7, 19, 34, 0.98) 0%, rgba(11, 32, 46, 0.96) 44%, rgba(22, 78, 99, 0.94) 100%);
+  }
+
+  .studio-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 84px 84px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.36), transparent 88%);
+  }
+
+  .studio-note-card {
+    @apply relative overflow-hidden rounded-[28px] border p-5 backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  }
+
+  .studio-flow-row {
+    @apply rounded-[24px] border px-5 py-4 backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .studio-rail {
+    @apply rounded-[34px] border shadow-[0_24px_74px_rgba(7,18,33,0.12)] backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.86);
+    background:
+      radial-gradient(circle at top right, rgba(255, 138, 91, 0.14), transparent 24%),
+      linear-gradient(180deg, rgba(255, 251, 247, 0.96), rgba(247, 250, 255, 0.9));
+  }
+
+  .studio-rail-dark {
+    @apply rounded-[34px] border text-white shadow-[0_24px_80px_rgba(5,14,28,0.24)];
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top left, rgba(255, 200, 87, 0.16), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(255, 138, 91, 0.12), transparent 28%),
+      linear-gradient(145deg, rgba(10, 24, 36, 0.98), rgba(12, 43, 60, 0.94));
+  }
+
+  .studio-canvas {
+    @apply rounded-[34px] border shadow-[0_24px_74px_rgba(7,18,33,0.12)] backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.84);
+    background:
+      radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(255, 138, 91, 0.10), transparent 26%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 250, 255, 0.88));
+  }
+
+  .studio-chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .studio-chip::before {
+    content: "";
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ffc857, #ff8a5b);
+  }
+
+  .studio-chip-light {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+    border: 1px solid rgba(12, 27, 44, 0.08);
+    background: rgba(255, 247, 241, 0.84);
+    color: #5a6576;
+  }
+
+  .studio-output-card {
+    @apply rounded-[24px] border p-4 shadow-[0_14px_36px_rgba(10,20,36,0.08)];
+    border-color: rgba(12, 27, 44, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 246, 241, 0.88));
+  }
+
+  .studio-output-card-dark {
+    @apply rounded-[24px] border p-4 text-white;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .studio-form-shell {
+    @apply overflow-hidden rounded-[34px] border shadow-[0_24px_74px_rgba(7,18,33,0.12)] backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.86);
+    background:
+      radial-gradient(circle at top right, rgba(255, 138, 91, 0.12), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(247, 250, 255, 0.9));
+  }
+
+  .studio-preview-panel {
+    @apply rounded-[30px] border text-white shadow-[0_24px_74px_rgba(5,14,28,0.24)];
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top right, rgba(255, 200, 87, 0.14), transparent 22%),
+      radial-gradient(circle at bottom left, rgba(255, 138, 91, 0.14), transparent 28%),
+      linear-gradient(145deg, rgba(8, 21, 36, 0.98), rgba(13, 41, 56, 0.95));
+  }
+
+  .studio-inline-alert {
+    @apply rounded-[24px] border px-5 py-4 text-sm shadow-[0_14px_34px_rgba(10,20,36,0.06)];
+  }
+
+  .studio-inline-alert-error {
+    border-color: rgba(244, 63, 94, 0.18);
+    background: rgba(255, 241, 242, 0.92);
+    color: #be123c;
+  }
+
+  .studio-inline-alert-success {
+    border-color: rgba(16, 185, 129, 0.18);
+    background: rgba(236, 253, 245, 0.94);
+    color: #047857;
+  }
+
+  .surface-card-muted {
+    @apply rounded-[28px] border border-slate-200/80 bg-white/65 shadow-[0_18px_56px_rgba(10,20,36,0.06)] backdrop-blur;
+  }
+
+  .stat-card {
+    @apply rounded-[28px] border border-white/80 p-5 shadow-[0_20px_60px_rgba(7,18,33,0.08)] backdrop-blur-xl;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(246, 249, 255, 0.82));
+  }
+
+  .feature-card {
+    @apply relative overflow-hidden rounded-[28px] border border-white/80 p-6 shadow-[0_18px_56px_rgba(7,18,33,0.08)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_70px_rgba(7,18,33,0.12)];
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 250, 255, 0.84));
+  }
+
+  .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 24%),
+      radial-gradient(circle at bottom left, rgba(255, 138, 91, 0.12), transparent 28%);
+  }
+
+  .section-label {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em];
+    border: 1px solid rgba(12, 27, 44, 0.08);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--muted);
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60;
+    background:
+      linear-gradient(135deg, #0c1b2c 0%, #10314d 54%, #0f766e 100%);
+    box-shadow: 0 16px 34px rgba(7, 18, 33, 0.18);
+  }
+
+  .primary-button:hover {
+    box-shadow: 0 22px 42px rgba(7, 18, 33, 0.22);
+  }
+
+  .primary-button-light {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--foreground);
+    box-shadow: 0 16px 34px rgba(3, 10, 24, 0.18);
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-full border px-5 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5;
+    border-color: rgba(12, 27, 44, 0.10);
+    background: rgba(255, 255, 255, 0.72);
+    color: #314258;
+  }
+
+  .secondary-button:hover {
+    border-color: rgba(12, 27, 44, 0.18);
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+    border: 1px solid rgba(12, 27, 44, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    color: #44566d;
+  }
+
+  .pill-dark {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-white;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .field {
+    @apply h-[52px] w-full rounded-[22px] border px-4 text-sm outline-none transition;
+    border-color: rgba(12, 27, 44, 0.10);
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--foreground);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .field:focus {
+    border-color: rgba(15, 118, 110, 0.38);
+    box-shadow:
+      0 0 0 4px rgba(15, 118, 110, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+
+  .textarea-field {
+    @apply min-h-[132px] w-full rounded-[22px] border px-4 py-3 text-sm outline-none transition;
+    border-color: rgba(12, 27, 44, 0.10);
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--foreground);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .textarea-field:focus {
+    border-color: rgba(15, 118, 110, 0.38);
+    box-shadow:
+      0 0 0 4px rgba(15, 118, 110, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+
+  .sidebar-link {
+    @apply flex items-center justify-between rounded-[22px] px-4 py-3 text-sm font-medium transition;
+    color: #42546a;
+  }
+
+  .sidebar-link:hover {
+    background: rgba(15, 118, 110, 0.08);
+    color: var(--foreground);
+  }
+
+  .sidebar-link-active {
+    @apply text-white;
+    background:
+      linear-gradient(135deg, rgba(12, 27, 44, 0.96), rgba(15, 118, 110, 0.9));
+    box-shadow: 0 16px 34px rgba(7, 18, 33, 0.18);
+  }
+
+  .eyebrow-number {
+    @apply flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-semibold;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(255, 138, 91, 0.14));
+    color: var(--brand-deep);
+  }
+
+  .skeleton-block {
+    @apply rounded-full;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .float-card {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .reveal-panel {
+    --reveal-order: 0;
+    --reveal-extra-delay: 0ms;
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(12px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-order) * 70ms + var(--reveal-extra-delay));
+    will-change: opacity, transform, filter;
+  }
+
+  .reveal-panel.reveal-in {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--reveal-order) * 70ms + var(--reveal-extra-delay));
+  }
+
+  .reveal-delay-1 {
+    --reveal-extra-delay: 80ms;
+  }
+
+  .reveal-delay-2 {
+    --reveal-extra-delay: 160ms;
+  }
+
+  .reveal-delay-3 {
+    --reveal-extra-delay: 240ms;
+  }
+
+  .reveal-delay-4 {
+    --reveal-extra-delay: 320ms;
+  }
+
+  .page-shell-motion {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    filter: blur(10px);
+  }
+
+  .page-shell-motion-visible {
+    animation: page-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .dashboard-metric-card {
+    @apply relative overflow-hidden rounded-[28px] border px-5 py-5 text-white shadow-[0_18px_56px_rgba(3,10,24,0.18)] transition duration-300 hover:-translate-y-1;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 24%),
+      linear-gradient(140deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  }
+
+  .dashboard-metric-card::before {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    height: 96px;
+    width: 96px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 200, 87, 0.24), transparent 70%);
+    animation: pulse-soft 4.4s ease-in-out infinite;
+  }
+
+  .insight-card {
+    @apply relative overflow-hidden rounded-[28px] border border-slate-200/80 p-5 shadow-[0_18px_56px_rgba(7,18,33,0.08)] transition duration-300 hover:-translate-y-1;
+    background:
+      radial-gradient(circle at top right, rgba(15, 118, 110, 0.12), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 250, 255, 0.9));
+  }
+
+  .premium-empty-state {
+    @apply relative overflow-hidden rounded-[32px] border p-8 text-white shadow-[0_24px_80px_rgba(3,10,24,0.28)];
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top left, rgba(255, 200, 87, 0.18), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.24), transparent 32%),
+      linear-gradient(135deg, rgba(8, 18, 32, 0.96), rgba(12, 27, 44, 0.94));
+  }
+
+  .progress-chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium text-slate-200;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .progress-chip::before {
+    content: "";
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ffc857, #ff8a5b);
+    animation: pulse-soft 1.9s ease-in-out infinite;
+  }
+
+  .animated-gradient-bar {
+    background:
+      linear-gradient(90deg, rgba(255, 200, 87, 0.92), rgba(255, 138, 91, 0.92), rgba(15, 118, 110, 0.92));
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  .v2-navbar-shell {
+    @apply rounded-full border px-4 py-3 shadow-[0_18px_48px_rgba(9,20,37,0.10)] backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.84);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(250, 252, 253, 0.78));
+  }
+
+  .v2-button {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #0a1524 0%, #133349 46%, #11998e 100%);
+    box-shadow: 0 18px 36px rgba(8, 18, 32, 0.18);
+  }
+
+  .v2-button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border px-5 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5;
+    border-color: rgba(10, 22, 36, 0.10);
+    background: rgba(255, 255, 255, 0.78);
+    color: #2e4255;
+  }
+
+  .v2-badge {
+    @apply inline-flex items-center rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em];
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .v2-hero-shell {
+    @apply relative overflow-hidden rounded-[40px] border px-6 py-8 text-white shadow-[0_28px_90px_rgba(7,18,33,0.22)] sm:px-8 sm:py-10 lg:px-10 lg:py-12;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at 14% 0%, rgba(255, 143, 97, 0.26), transparent 24%),
+      radial-gradient(circle at 86% 14%, rgba(255, 204, 116, 0.18), transparent 20%),
+      radial-gradient(circle at 76% 82%, rgba(17, 153, 142, 0.24), transparent 26%),
+      linear-gradient(140deg, rgba(7, 18, 32, 0.98) 0%, rgba(10, 31, 45, 0.96) 42%, rgba(12, 72, 85, 0.94) 100%);
+  }
+
+  .v2-hero-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 90%);
+  }
+
+  .v2-kpi-card {
+    @apply rounded-[26px] border p-5 backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.07));
+  }
+
+  .v2-canvas {
+    @apply relative overflow-hidden rounded-[34px] border p-5 shadow-[0_22px_64px_rgba(6,14,28,0.18)] backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 24%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  }
+
+  .v2-chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .v2-chip::before {
+    content: "";
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ffc857, #ff8a5b);
+  }
+
+  .v2-logo-band {
+    @apply rounded-[28px] border px-5 py-4 shadow-[0_16px_40px_rgba(10,20,36,0.06)];
+    border-color: rgba(255, 255, 255, 0.86);
+    background:
+      radial-gradient(circle at top left, rgba(17, 153, 142, 0.08), transparent 20%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(248, 251, 252, 0.84));
+  }
+
+  .v2-section-card {
+    @apply relative overflow-hidden rounded-[34px] border p-6 shadow-[0_20px_60px_rgba(10,20,36,0.08)] backdrop-blur-xl sm:p-8;
+    border-color: rgba(255, 255, 255, 0.86);
+    background:
+      radial-gradient(circle at top right, rgba(17, 153, 142, 0.10), transparent 22%),
+      radial-gradient(circle at bottom left, rgba(255, 143, 97, 0.06), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(246, 250, 251, 0.90));
+  }
+
+  .v2-feature-card {
+    @apply relative overflow-hidden rounded-[28px] border p-6 shadow-[0_18px_54px_rgba(10,20,36,0.08)] transition duration-300 hover:-translate-y-1;
+    border-color: rgba(255, 255, 255, 0.84);
+    background:
+      radial-gradient(circle at top right, rgba(255, 143, 97, 0.10), transparent 24%),
+      radial-gradient(circle at bottom left, rgba(17, 153, 142, 0.08), transparent 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 252, 0.88));
+  }
+
+  .v2-feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.10), transparent 24%);
+  }
+
+  .v2-dark-band {
+    @apply relative overflow-hidden rounded-[34px] border p-6 text-white shadow-[0_24px_80px_rgba(5,14,28,0.22)] sm:p-8;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top left, rgba(255, 204, 116, 0.16), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(17, 153, 142, 0.24), transparent 28%),
+      radial-gradient(circle at 78% 16%, rgba(255, 143, 97, 0.12), transparent 18%),
+      linear-gradient(145deg, rgba(8, 20, 34, 0.98), rgba(10, 34, 49, 0.96), rgba(12, 72, 85, 0.94));
+  }
+
+  .v2-mini-card {
+    @apply rounded-[24px] border p-4;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.06));
+  }
+
+  .v2-control-card {
+    @apply relative overflow-hidden rounded-[30px] border p-6 shadow-[0_20px_60px_rgba(10,20,36,0.08)] transition duration-300 hover:-translate-y-1 sm:p-7;
+    border-color: rgba(255, 255, 255, 0.84);
+    background:
+      radial-gradient(circle at top right, rgba(17, 153, 142, 0.10), transparent 20%),
+      radial-gradient(circle at bottom left, rgba(255, 143, 97, 0.08), transparent 20%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(246, 250, 251, 0.90));
+  }
+
+  .v2-cta-band {
+    @apply relative overflow-hidden rounded-[38px] border px-6 py-8 text-white shadow-[0_28px_90px_rgba(7,18,33,0.22)] sm:px-8 sm:py-10;
+    border-color: rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at top left, rgba(255, 143, 97, 0.24), transparent 24%),
+      radial-gradient(circle at top right, rgba(255, 204, 116, 0.18), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(17, 153, 142, 0.18), transparent 24%),
+      linear-gradient(140deg, rgba(8, 20, 34, 0.98), rgba(11, 60, 73, 0.95));
+  }
+}
