@@ -82,6 +82,11 @@ export function formatFirebaseAuthError(
         message:
           "Too many attempts were made just now. Wait a moment and try again.",
       };
+    case "auth/network-request-failed":
+      return {
+        message:
+          "Firebase Auth is temporarily unreachable. Refresh the page and try again in a moment.",
+      };
     default:
       return {
         message:
